@@ -1,0 +1,3 @@
+# LF everywhere (dart format and CI run on Linux); images stay binary.
+* text=auto eol=lf
+*.png binary
