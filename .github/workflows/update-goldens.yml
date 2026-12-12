@@ -1,0 +1,24 @@
+# Creates or updates the golden images on Linux (the only OS that compares them).
+# Run it from the Actions tab, download the "goldens" artifact, check the images, and commit them
+# to test/goldens/ in a pull request that says why they changed.
+name: Update goldens
+
+on:
+  workflow_dispatch:
+
+jobs:
+  goldens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.x"
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --tags golden --update-goldens
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goldens
+          path: test/goldens/*.png

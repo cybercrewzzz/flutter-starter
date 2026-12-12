@@ -1,0 +1,3 @@
+# Golden image tests carry this tag. CI compares them on Linux only (see .github/workflows).
+tags:
+  golden:
